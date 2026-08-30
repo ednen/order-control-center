@@ -1,0 +1,15 @@
+@use 'styles/abstracts/tokens' as *;
+@use 'styles/base/reset';
+@use 'styles/base/typography';
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --occ-board: #{c('board')};
+  --occ-board-ink: #{c('board-ink')};
+  --occ-board-dim: #{c('board-dim')};
+  --occ-hold: #{c('signal-hold')};
+  --occ-cleared: #{c('signal-cleared')};
+  --occ-alert: #{c('signal-alert')};
+  --occ-live: #{c('signal-live')};
+}

@@ -1,0 +1,63 @@
+<section class="board" aria-labelledby="board-heading">
+  <header class="board__head">
+    <div>
+      <h2 id="board-heading">Live orders</h2>
+      <p class="board__count">{{ orders().length }} on the board</p>
+    </div>
+    <occ-connection-lamp [status]="connection()" />
+  </header>
+
+  <div class="board__controls">
+    <label class="field">
+      <span class="field__label">Find an order</span>
+      <input
+        type="search"
+        [formControl]="search"
+        placeholder="Reference or customer"
+        autocomplete="off"
+      />
+    </label>
+
+    <fieldset class="filters">
+      <legend class="field__label">Show</legend>
+      @for (status of statuses; track status) {
+        <label class="filters__option">
+          <input type="checkbox" (change)="onFilter(status, $any($event.target).checked)" />
+          <occ-status-flag [status]="status" />
+        </label>
+      }
+    </fieldset>
+  </div>
+
+  <table class="fids">
+    <caption class="visually-hidden">Orders arriving in real time</caption>
+    <thead>
+      <tr>
+        <th scope="col">Time</th>
+        <th scope="col">Reference</th>
+        <th scope="col">Customer</th>
+        <th scope="col">From</th>
+        <th scope="col" class="fids__num">Value</th>
+        <th scope="col">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (order of orders(); track trackById($index, order)) {
+        <tr class="fids__row">
+          <td class="fids__time">{{ clock(order.updatedAt) }}</td>
+          <td class="fids__ref">{{ order.reference }}</td>
+          <td>{{ order.customer }}</td>
+          <td class="fids__gate">{{ order.warehouse }}</td>
+          <td class="fids__num">{{ money(order) }}</td>
+          <td><occ-status-flag [status]="order.status" /></td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6" class="fids__empty">
+            The board is clear. New orders appear here the moment they are placed.
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

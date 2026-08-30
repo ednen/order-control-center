@@ -1,0 +1,144 @@
+@use 'abstracts/tokens' as *;
+@use 'abstracts/mixins' as *;
+
+:host { display: block; }
+
+.board {
+  background: c('board');
+  color: c('board-ink');
+  border-radius: $radius;
+  overflow: hidden;
+}
+
+.board__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: s(4);
+  padding: s(5) s(5) s(4);
+  border-bottom: $board-rule;
+
+  h2 { color: c('board-ink'); }
+}
+
+.board__count {
+  @include tabular;
+  font-size: t('xs');
+  color: c('board-dim');
+  margin-top: s(1);
+}
+
+.board__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: s(5);
+  padding: s(4) s(5);
+  border-bottom: $board-rule;
+}
+
+.field__label {
+  @include eyebrow;
+  display: block;
+  color: c('board-dim');
+  margin-bottom: s(2);
+}
+
+.field input[type='search'] {
+  @include tabular;
+  width: 18rem;
+  max-width: 100%;
+  padding: s(2) s(3);
+  color: c('board-ink');
+  background: transparent;
+  border: $board-rule;
+  border-radius: $radius;
+
+  &::placeholder { color: c('board-dim'); }
+  &:focus-visible { @include focus-ring; }
+}
+
+.filters {
+  border: none;
+  padding: 0;
+}
+
+.filters__option {
+  display: inline-flex;
+  align-items: center;
+  gap: s(2);
+  margin-right: s(3);
+  cursor: pointer;
+
+  input:focus-visible { @include focus-ring; }
+}
+
+// The board proper
+.fids {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    @include eyebrow;
+    text-align: left;
+    padding: s(3) s(5);
+    color: c('board-dim');
+    border-bottom: $board-rule;
+  }
+
+  td {
+    padding: s(3) s(5);
+    border-bottom: $board-rule;
+    vertical-align: middle;
+  }
+}
+
+.fids__num { text-align: right; @include tabular; }
+.fids__time,
+.fids__ref,
+.fids__gate { @include tabular; }
+
+.fids__time { color: c('board-dim'); }
+.fids__ref { font-weight: 600; letter-spacing: 0.04em; }
+
+.fids__empty {
+  padding: s(8) s(5);
+  text-align: center;
+  color: c('board-dim');
+}
+
+// Signature: rows drop into place the way a split-flap board settles.
+// Purely decorative, so it is switched off when the operator asks for less motion.
+@include motion-safe {
+  .fids__row {
+    animation: flip-in 220ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+    transform-origin: top center;
+  }
+
+  @keyframes flip-in {
+    from { transform: rotateX(-72deg); opacity: 0; }
+    to { transform: rotateX(0); opacity: 1; }
+  }
+}
+
+@include below(720px) {
+  .fids thead { display: none; }
+
+  .fids__row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: s(1) s(3);
+    padding: s(3) s(4);
+    border-bottom: $board-rule;
+  }
+
+  .fids td { border: none; padding: 0; }
+  .fids__num { text-align: left; }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

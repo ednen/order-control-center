@@ -1,0 +1,50 @@
+@use 'sass:map';
+
+// Order Control Center — design tokens
+// Direction: airport flight-information display. Signage typography,
+// tabular data, colour used only as an operational signal.
+
+$palette: (
+  // Surfaces: cool concrete, the colour of terminal fixtures
+  'paper':      #dcdfe3,
+  'surface':    #f0f2f4,
+  'board':      #171c26,   // the departure board itself
+  'board-line': #232a37,
+
+  // Ink
+  'ink':        #10141c,
+  'ink-muted':  #5a6472,
+  'board-ink':  #e7ebf0,
+  'board-dim':  #7c8798,
+
+  // Operational signal. Never decorative.
+  'signal-hold':    #d19700,  // awaiting payment
+  'signal-cleared': #2e7d5b,  // paid / fulfilled
+  'signal-alert':   #c0392b,  // failed, needs an operator
+  'signal-live':    #4aa3df,  // stream connected
+
+  'brand':      #1b3a6b
+);
+
+@function c($name) {
+  @if not map.has-key($palette, $name) {
+    @error 'Unknown colour token: #{$name}';
+  }
+  @return map.get($palette, $name);
+}
+
+// Type — three roles, all drawn from signage
+$font-display: 'Archivo Narrow', 'Arial Narrow', sans-serif;
+$font-body: 'IBM Plex Sans', system-ui, sans-serif;
+$font-data: 'IBM Plex Mono', ui-monospace, monospace;
+
+$scale: ('xs': 0.75rem, 'sm': 0.8125rem, 'md': 0.9375rem, 'lg': 1.25rem, 'xl': 2rem, 'xxl': 3.25rem);
+@function t($step) { @return map.get($scale, $step); }
+
+// Spacing on a 4px rhythm — dense, this is an operations tool
+$space: (0: 0, 1: 4px, 2: 8px, 3: 12px, 4: 16px, 5: 24px, 6: 32px, 7: 48px, 8: 72px);
+@function s($step) { @return map.get($space, $step); }
+
+$radius: 2px;      // near-square: this is equipment, not a consumer app
+$rule: 1px solid rgba(16, 20, 28, 0.14);
+$board-rule: 1px solid #232a37;

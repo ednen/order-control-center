@@ -1,0 +1,29 @@
+@use 'tokens' as *;
+
+@mixin focus-ring {
+  outline: 2px solid c('signal-live');
+  outline-offset: 2px;
+}
+
+@mixin eyebrow {
+  font-family: $font-display;
+  font-size: t('xs');
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+// Numerals must align in columns or the board is unreadable
+@mixin tabular {
+  font-family: $font-data;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+@mixin motion-safe {
+  @media (prefers-reduced-motion: no-preference) { @content; }
+}
+
+@mixin below($width) {
+  @media (max-width: $width) { @content; }
+}
